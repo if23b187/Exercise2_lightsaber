@@ -1,4 +1,4 @@
-﻿namespace DotnetLightsaberFight.Fighter
+﻿namespace LightsaberFight.Fighter
 {
     public enum Aim
     {

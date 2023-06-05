@@ -1,8 +1,8 @@
-﻿namespace DotnetLightsaberFight
+﻿namespace LightsaberFight
 {
     public enum LightsaberColor
     {
-        Green, 
+        Green,
         Blue,
         Red,
         Unknown,

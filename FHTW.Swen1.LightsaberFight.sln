@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30523.141
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetLightsaberFight", "DotnetLightsaberFight\DotnetLightsaberFight.csproj", "{E2E80378-BD90-4AD0-9898-47E741236062}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FHTW.Swen1.LightsaberFight", "FHTW.Swen1.LightsaberFight\FHTW.Swen1.LightsaberFight.csproj", "{E2E80378-BD90-4AD0-9898-47E741236062}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetLightsaberFight.Test", "DotnetLightsaberFight.Test\DotnetLightsaberFight.Test.csproj", "{E7F74ABC-1BAD-4DAB-BF9C-85CAFC543640}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FHTW.Swen1.LightsaberFight.Test", "FHTW.Swen1.LightsaberFight.Test\FHTW.Swen1.LightsaberFight.Test.csproj", "{E7F74ABC-1BAD-4DAB-BF9C-85CAFC543640}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

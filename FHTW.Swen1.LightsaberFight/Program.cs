@@ -1,7 +1,7 @@
 ﻿using System;
-using DotnetLightsaberFight.Fighter;
+using LightsaberFight.Fighter;
 
-namespace DotnetLightsaberFight
+namespace LightsaberFight
 {
     class Program
     {
@@ -23,14 +23,14 @@ namespace DotnetLightsaberFight
                 new Luke(),
                 new DarthVader()).FightForLifeAndDeath();
 
-            if (winningFighter==null)
+            if (winningFighter == null)
             {
                 return;
             }
             Console.WriteLine("--------");
 
             CreateCombat(
-                new Yoda(), 
+                new Yoda(),
                 winningFighter).LimitedFight(10);
         }
 

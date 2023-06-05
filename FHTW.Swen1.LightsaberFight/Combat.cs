@@ -1,7 +1,7 @@
 ﻿using System;
-using DotnetLightsaberFight.Fighter;
+using LightsaberFight.Fighter;
 
-namespace DotnetLightsaberFight
+namespace LightsaberFight
 {
     public class Combat
     {

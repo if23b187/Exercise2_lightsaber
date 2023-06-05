@@ -1,6 +1,6 @@
-﻿using DotnetLightsaberFight.Fighter;
+﻿using LightsaberFight.Fighter;
 
-namespace DotnetLightsaberFight.Test.Fighter
+namespace LightsaberFight.Test.Fighter
 {
     public class UnknownFighter : AbstractFighter
     {

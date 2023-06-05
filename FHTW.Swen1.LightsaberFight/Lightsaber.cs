@@ -1,4 +1,4 @@
-﻿namespace DotnetLightsaberFight
+﻿namespace LightsaberFight
 {
     public class Lightsaber
     {

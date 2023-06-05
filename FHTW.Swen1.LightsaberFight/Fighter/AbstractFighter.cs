@@ -1,11 +1,11 @@
-﻿namespace DotnetLightsaberFight.Fighter
+﻿namespace LightsaberFight.Fighter
 {
     public abstract class AbstractFighter : IFighter
     {
         public string Name { get; }
         public int Vitality { get; private set; }
         public Lightsaber Lightsaber { get; }
-        
+
         private int _currentAimIndex;
         private readonly Aim[] _aims;
 
@@ -39,7 +39,7 @@
             Vitality += change;
         }
         public bool IsDead() => Vitality <= 0;
-        
+
         public Aim NextAim()
         {
             return _aims[_currentAimIndex = (_currentAimIndex++) % _aims.Length];

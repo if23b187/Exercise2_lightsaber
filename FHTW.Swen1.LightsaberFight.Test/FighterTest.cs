@@ -1,8 +1,8 @@
-using DotnetLightsaberFight.Fighter;
-using DotnetLightsaberFight.Test.Fighter;
+using LightsaberFight.Fighter;
+using LightsaberFight.Test.Fighter;
 using NUnit.Framework;
 
-namespace DotnetLightsaberFight.Test
+namespace LightsaberFight.Test
 {
     public class FighterTest
     {

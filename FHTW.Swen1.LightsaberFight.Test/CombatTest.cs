@@ -1,8 +1,8 @@
-﻿using DotnetLightsaberFight.Fighter;
-using Moq;
+﻿using Moq;
 using NUnit.Framework;
+using LightsaberFight.Fighter;
 
-namespace DotnetLightsaberFight.Test
+namespace LightsaberFight.Test
 {
     // https://github.com/Moq/moq4/wiki/Quickstart
     public class CombatTest
