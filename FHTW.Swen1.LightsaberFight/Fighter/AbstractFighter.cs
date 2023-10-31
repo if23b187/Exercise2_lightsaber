@@ -42,7 +42,9 @@
 
         public Aim NextAim()
         {
-            return _aims[_currentAimIndex = (_currentAimIndex++) % _aims.Length];
+            var aim = _aims[_currentAimIndex];
+            _currentAimIndex = (++_currentAimIndex) % _aims.Length;
+            return aim;
         }
     }
 }

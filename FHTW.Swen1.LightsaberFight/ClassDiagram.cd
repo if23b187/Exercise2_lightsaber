@@ -51,14 +51,14 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="LightsaberFight.Program">
-    <Position X="12" Y="2.25" Width="1.5" />
+    <Position X="12.75" Y="2.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAA=</HashCode>
       <FileName>Program.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Interface Name="LightsaberFight.Fighter.IFighter" Collapsed="true">
-    <Position X="7" Y="2.5" Width="1.5" />
+  <Interface Name="LightsaberFight.Fighter.IFighter">
+    <Position X="7" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAgAAAIAAIAAAAAAEAQAAAAAAAAAAAAAAAAQAAA=</HashCode>
       <FileName>Fighter\IFighter.cs</FileName>
