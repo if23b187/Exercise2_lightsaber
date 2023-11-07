@@ -20,7 +20,23 @@ namespace LightsaberFight.Test
 
             // assert
             mockedA.Verify(mock => mock.ChangeVitality(-1), Times.Exactly(1));
-            mockedA.Verify(mock => mock.ChangeVitality(-1), Times.Exactly(1));
+            mockedB.Verify(mock => mock.ChangeVitality(-1), Times.Exactly(1));
+        }
+
+        [Test]
+        public void TestMove_Attack2Defense()
+        {
+            // Arrange
+            var fighterA = new Mock<IFighter>();
+            var fighterB = new Mock<IFighter>();
+            Combat combat = new Combat(fighterA.Object, fighterB.Object);
+
+            // Act
+            combat.GameMechanics(Aim.Attack, Aim.Defense);
+
+            // Assert
+            fighterA.Verify(mock => mock.ChangeVitality(-2), Times.Exactly(1));
+            fighterB.Verify(mock => mock.ChangeVitality(-2), Times.Exactly(0));
         }
 
         [Test]
@@ -40,19 +56,38 @@ namespace LightsaberFight.Test
         }
 
         [Test]
-        public void testGetWinner_one2one()
+        public void TestGetWinner_one2one()
         {
             // arrange
             var mockedA = new Mock<IFighter>();
             var mockedB = new Mock<IFighter>();
             mockedA.Setup(mock => mock.Vitality).Returns(1);
             mockedB.Setup(mock => mock.Vitality).Returns(1);
-
-            // act
             var combat = new Mock<Combat>(mockedA.Object, mockedB.Object);
 
+            // act
+            IFighter result = combat.Object.GetWinner();
+
             // assert
-            Assert.IsNull(combat.Object.GetWinner(), "There should not be a winner!");
+            Assert.IsNull(result, "There should not be a winner!");
+        }
+
+
+        [Test]
+        public void TestGetWinner_Draw()
+        {
+            // Arrange
+            var fighterA = new Mock<IFighter>();
+            var fighterB = new Mock<IFighter>();
+            fighterA.Setup(mock => mock.Vitality).Returns(1);
+            fighterB.Setup(mock => mock.Vitality).Returns(1);
+            var combat = new Combat(fighterA.Object, fighterB.Object);
+
+            // Act
+            var result = combat.GetWinner();
+
+            // Assert
+            Assert.IsNull(result, "There should not be a winner!");
         }
     }
 }

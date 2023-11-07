@@ -58,6 +58,21 @@ namespace LightsaberFight.Test
             Assert.AreEqual(LightsaberColor.Unknown, actual);
         }
 
+        [Test]
+        public void TestLukeAims()
+        {
+            // Arrange
+            IFighter luke = new Luke();
+
+            // Act & Assert
+            Assert.AreEqual(Aim.Attack, luke.NextAim(), "1st Aim should be Attack");
+            Assert.AreEqual(Aim.Attack, luke.NextAim(), "2nd Aim should be Attack");
+            Assert.AreEqual(Aim.Defense, luke.NextAim(), "3rd Aim should be Defense");
+            Assert.AreEqual(Aim.Attack, luke.NextAim(), "4th Aim should be Attack");
+            Assert.AreEqual(Aim.Attack, luke.NextAim(), "5th Aim should be Attack");
+            Assert.AreEqual(Aim.Defense, luke.NextAim(), "6th Aim should be Defense");
+        }
+
     }
 
 }
