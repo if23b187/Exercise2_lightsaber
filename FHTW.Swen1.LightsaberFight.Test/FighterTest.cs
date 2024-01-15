@@ -16,7 +16,7 @@ namespace LightsaberFight.Test
             var actual = fighter.Lightsaber.Color;
 
             // Assert
-            Assert.AreEqual(LightsaberColor.Blue, actual);
+            Assert.That(LightsaberColor.Blue, Is.EqualTo(actual));
         }
 
         [Test]
@@ -29,7 +29,7 @@ namespace LightsaberFight.Test
             var actual = fighter.Lightsaber.Color;
 
             // Assert
-            Assert.AreEqual(LightsaberColor.Green, actual);
+            Assert.That(LightsaberColor.Green, Is.EqualTo(actual));
         }
 
         [Test]
@@ -42,7 +42,7 @@ namespace LightsaberFight.Test
             var actual = fighter.Lightsaber.Color;
 
             // Assert
-            Assert.AreEqual(LightsaberColor.Red, actual);
+            Assert.That(LightsaberColor.Red, Is.EqualTo(actual));
         }
 
         [Test]
@@ -55,7 +55,7 @@ namespace LightsaberFight.Test
             var actual = fighter.Lightsaber.Color;
 
             // Assert
-            Assert.AreEqual(LightsaberColor.Unknown, actual);
+            Assert.That(LightsaberColor.Unknown, Is.EqualTo(actual));
         }
 
         [Test]
@@ -65,12 +65,12 @@ namespace LightsaberFight.Test
             IFighter luke = new Luke();
 
             // Act & Assert
-            Assert.AreEqual(Aim.Attack, luke.NextAim(), "1st Aim should be Attack");
-            Assert.AreEqual(Aim.Attack, luke.NextAim(), "2nd Aim should be Attack");
-            Assert.AreEqual(Aim.Defense, luke.NextAim(), "3rd Aim should be Defense");
-            Assert.AreEqual(Aim.Attack, luke.NextAim(), "4th Aim should be Attack");
-            Assert.AreEqual(Aim.Attack, luke.NextAim(), "5th Aim should be Attack");
-            Assert.AreEqual(Aim.Defense, luke.NextAim(), "6th Aim should be Defense");
+            Assert.That(Aim.Attack, Is.EqualTo(luke.NextAim()), "1st Aim should be Attack");
+            Assert.That(Aim.Attack, Is.EqualTo(luke.NextAim()), "2nd Aim should be Attack");
+            Assert.That(Aim.Defense, Is.EqualTo(luke.NextAim()), "3rd Aim should be Defense");
+            Assert.That(Aim.Attack, Is.EqualTo(luke.NextAim()), "4th Aim should be Attack");
+            Assert.That(Aim.Attack, Is.EqualTo(luke.NextAim()), "5th Aim should be Attack");
+            Assert.That(Aim.Defense, Is.EqualTo(luke.NextAim()), "6th Aim should be Defense");
         }
 
     }

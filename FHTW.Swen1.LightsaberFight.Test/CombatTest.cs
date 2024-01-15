@@ -1,4 +1,4 @@
-﻿using Moq;
+﻿using NSubstitute;
 using NUnit.Framework;
 using LightsaberFight.Fighter;
 
@@ -11,65 +11,65 @@ namespace LightsaberFight.Test
         public void TestMove_Attack2Attack()
         {
             // arrange
-            var mockedA = new Mock<IFighter>(); // mock
-            var mockedB = new Mock<IFighter>(); // mock
-            var combat = new Combat(mockedA.Object, mockedB.Object); // no mock
+            var mockedA = Substitute.For<IFighter>(); // mock
+            var mockedB = Substitute.For<IFighter>(); // mock
+            var combat = new Combat(mockedA, mockedB); // no mock
 
             // act
             combat.GameMechanics(Aim.Attack, Aim.Attack);    // the game-mechs for one round is applied
 
             // assert
-            mockedA.Verify(mock => mock.ChangeVitality(-1), Times.Exactly(1));
-            mockedB.Verify(mock => mock.ChangeVitality(-1), Times.Exactly(1));
+            mockedA.Received(1).ChangeVitality(-1);
+            mockedB.Received(1).ChangeVitality(-1);
         }
 
         [Test]
         public void TestMove_Attack2Defense()
         {
             // Arrange
-            var fighterA = new Mock<IFighter>();
-            var fighterB = new Mock<IFighter>();
-            Combat combat = new Combat(fighterA.Object, fighterB.Object);
+            var fighterA = Substitute.For<IFighter>();
+            var fighterB = Substitute.For<IFighter>();
+            Combat combat = new Combat(fighterA, fighterB);
 
             // Act
             combat.GameMechanics(Aim.Attack, Aim.Defense);
 
             // Assert
-            fighterA.Verify(mock => mock.ChangeVitality(-2), Times.Exactly(1));
-            fighterB.Verify(mock => mock.ChangeVitality(-2), Times.Exactly(0));
+            fighterA.Received(1).ChangeVitality(-2);
+            fighterB.Received(0).ChangeVitality(-2);
         }
 
         [Test]
         public void TestMove_Attack2Rest()
         {
             // arrange
-            var mockedA = new Mock<IFighter>();
-            var mockedB = new Mock<IFighter>();
-            var combat = new Mock<Combat>(mockedA.Object, mockedB.Object);
+            var mockedA = Substitute.For<IFighter>();
+            var mockedB = Substitute.For<IFighter>();
+            var combat = Substitute.For<Combat>(mockedA, mockedB);
 
             // act
-            combat.Object.GameMechanics(Aim.Attack, Aim.Rest);
+            combat.GameMechanics(Aim.Attack, Aim.Rest);
 
             // assert
-            mockedA.Verify(mock => mock.ChangeVitality(0), Times.Exactly(0));
-            mockedB.Verify(mock => mock.ChangeVitality(-2), Times.AtLeastOnce);
+            mockedA.Received(0).ChangeVitality(0);
+            mockedB.Received(1).ChangeVitality(-2);
         }
 
         [Test]
         public void TestGetWinner_one2one()
         {
             // arrange
-            var mockedA = new Mock<IFighter>();
-            var mockedB = new Mock<IFighter>();
-            mockedA.Setup(mock => mock.Vitality).Returns(1);
-            mockedB.Setup(mock => mock.Vitality).Returns(1);
-            var combat = new Mock<Combat>(mockedA.Object, mockedB.Object);
+            var mockedA = Substitute.For<IFighter>();
+            var mockedB = Substitute.For<IFighter>();
+            mockedA.Vitality.Returns(1);
+            mockedB.Vitality.Returns(1);
+            var combat = Substitute.For<Combat>(mockedA, mockedB);
 
             // act
-            IFighter result = combat.Object.GetWinner();
+            IFighter result = combat.GetWinner();
 
             // assert
-            Assert.IsNull(result, "There should not be a winner!");
+            Assert.That(result, Is.Null, "There should not be a winner!");
         }
 
 
@@ -77,17 +77,17 @@ namespace LightsaberFight.Test
         public void TestGetWinner_Draw()
         {
             // Arrange
-            var fighterA = new Mock<IFighter>();
-            var fighterB = new Mock<IFighter>();
-            fighterA.Setup(mock => mock.Vitality).Returns(1);
-            fighterB.Setup(mock => mock.Vitality).Returns(1);
-            var combat = new Combat(fighterA.Object, fighterB.Object);
+            var fighterA = Substitute.For<IFighter>();
+            var fighterB = Substitute.For<IFighter>();
+            fighterA.Vitality.Returns(1);
+            fighterB.Vitality.Returns(1);
+            var combat = new Combat(fighterA, fighterB);
 
             // Act
             var result = combat.GetWinner();
 
             // Assert
-            Assert.IsNull(result, "There should not be a winner!");
+            Assert.That(result, Is.Null, "There should not be a winner!");
         }
     }
 }
