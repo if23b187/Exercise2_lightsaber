@@ -19,7 +19,7 @@ namespace LightsaberFight
             
              */
 
-            IFighter winningFighter = CreateCombat(
+            IFighter? winningFighter = CreateCombat(
                 new Luke(),
                 new DarthVader()).FightForLifeAndDeath();
 

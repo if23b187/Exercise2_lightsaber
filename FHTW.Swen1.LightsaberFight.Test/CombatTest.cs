@@ -29,7 +29,7 @@ namespace LightsaberFight.Test
             // Arrange
             var fighterA = Substitute.For<IFighter>();
             var fighterB = Substitute.For<IFighter>();
-            Combat combat = new Combat(fighterA, fighterB);
+            Combat combat = new(fighterA, fighterB);
 
             // Act
             combat.GameMechanics(Aim.Attack, Aim.Defense);
@@ -66,7 +66,7 @@ namespace LightsaberFight.Test
             var combat = Substitute.For<Combat>(mockedA, mockedB);
 
             // act
-            IFighter result = combat.GetWinner();
+            IFighter? result = combat.GetWinner();
 
             // assert
             Assert.That(result, Is.Null, "There should not be a winner!");

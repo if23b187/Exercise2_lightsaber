@@ -3,28 +3,22 @@ using LightsaberFight.Fighter;
 
 namespace LightsaberFight
 {
-    public class Combat
+    public class Combat(IFighter opponentA, IFighter opponentB)
     {
-        private readonly IFighter _opponentA;
-        private readonly IFighter _opponentB;
+        private readonly IFighter _opponentA = opponentA;
+        private readonly IFighter _opponentB = opponentB;
 
-        public Combat(IFighter opponentA, IFighter opponentB)
-        {
-            this._opponentA = opponentA;
-            this._opponentB = opponentB;
-        }
-
-        public IFighter FightForLifeAndDeath()
+        public IFighter? FightForLifeAndDeath()
         {
             return LimitedFightImplementation(false, 0);
         }
 
-        public IFighter LimitedFight(int turns)
+        public IFighter? LimitedFight(int turns)
         {
             return LimitedFightImplementation(true, turns);
         }
 
-        private IFighter LimitedFightImplementation(bool checkTurns, int turns)
+        private IFighter? LimitedFightImplementation(bool checkTurns, int turns)
         {
             if (checkTurns && turns < 1)
             {
@@ -44,7 +38,7 @@ namespace LightsaberFight
 
                 GameMechanics(aimA, aimB);
             }
-            IFighter optWinner = GetWinner();
+            IFighter? optWinner = GetWinner();
             if (optWinner == null)
             {
                 Console.WriteLine("There is no winner");
@@ -100,7 +94,7 @@ namespace LightsaberFight
             }
         }
 
-        public IFighter GetWinner()
+        public IFighter? GetWinner()
         {
             if (_opponentA.IsDead() && _opponentB.IsDead())
                 return null;    // all are dead - no winner
